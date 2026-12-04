@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Time Hacks | Free Prompts &amp; Tools</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --border: rgba(56, 189, 248, 0.25);
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    .container { max-width: 560px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 32px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; }
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 28px 0 12px;
+      font-weight: 700;
+    }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(250, 204, 21, 0.12));
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .cta-card h2 { font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+    .cta-card p { font-size: 14px; color: var(--text); margin-bottom: 14px; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--gold);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ep-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .prompt-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: #22c55e; color: #0f172a; border-color: #22c55e; }
+    .tool-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .tool-item p { font-size: 13px; color: var(--muted); }
+    .tool-link {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    footer { text-align: center; margin-top: 36px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">⚡ AI Time Hacks</div>
+      <h1>Free AI Prompts &amp; Tools</h1>
+      <p class="subtitle">Copy-paste prompts from our latest short videos. Save 1 hour every day.</p>
+    </header>
+
+    <div class="cta-card">
+      <h2>🔥 Complete 50+ AI Prompt Pack</h2>
+      <p>Get all our tested prompts for email, study, productivity &amp; daily automation in one clean Notion/PDF pack.</p>
+      <a class="btn" href="#coming-soon" onclick="alert('Link your Gumroad / Digital Product URL here!')">Get the Full Pack (Coming Soon)</a>
+    </div>
+
+    <div class="section-title">Free Prompts From Videos</div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="ep-tag">EP 01 · Email</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+      <h3>Reply to Any Email in 10 Seconds</h3>
+      <div class="prompt-box">Read the email below and write 3 reply options:
+1) Polite &amp; brief acceptance (under 3 lines)
+2) Polite decline suggesting next week
+3) Confident &amp; warm professional tone
+
+Email: [Paste email here]</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="ep-tag">EP 03 · Study</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+      <h3>Learn Anything 5x Faster</h3>
+      <div class="prompt-box">Break down the text below using:
+1) An explanation like I am 12 years old with a real-life example
+2) The 20% of concepts that explain 80% of this topic
+3) 5 multiple-choice quiz questions to test my understanding
+
+Text: [Paste text or PDF summary]</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="ep-tag">EP 04 · Morning</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+      <h3>Plan Your Whole Day in 30 Seconds</h3>
+      <div class="prompt-box">Here is my messy brain dump of tasks: [Paste tasks].
+Group them by priority, pick my top 3 must-dos for today, and fit them into a realistic 9-to-5 time-blocked schedule.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="ep-tag">EP 05 · Search</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+      <h3>Compare Anything Without 10 Tabs</h3>
+      <div class="prompt-box">Compare [Product/Tool A] vs [Product/Tool B] in a clear table with price, top 3 pros, top 3 cons, and exactly who should pick each one.</div>
+    </div>
+
+    <div class="section-title">Recommended Tools &amp; Gear</div>
+
+    <div class="card tool-item">
+      <div>
+        <h3>Google Gemini</h3>
+        <p>The main AI assistant used in our daily time-saving workflows.</p>
+      </div>
+      <a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Try Free</a>
+    </div>
+
+    <div class="card tool-item">
+      <div>
+        <h3>Daily Productivity Gear</h3>
+        <p>Phone stand, MagSafe charger &amp; desk essentials we recommend.</p>
+      </div>
+      <a class="tool-link" href="#affiliate-link" onclick="alert('Replace with your Amazon Associate / Affiliate link!')">View Gear</a>
+    </div>
+
+    <footer>
+      <p>© 2026 AI Time Hacks · Follow on YouTube, Instagram &amp; TikTok</p>
+      <p style="margin-top: 8px;">
+        <a href="./terms.html" style="color: #94a3b8; margin: 0 6px;">Terms of Service</a> ·
+        <a href="./privacy.html" style="color: #94a3b8; margin: 0 6px;">Privacy Policy</a> ·
+        <a href="./tiktok-publish.html" style="color: #94a3b8; margin: 0 6px;">Creator Studio</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function copyPrompt(btn) {
+      const box = btn.closest('.card').querySelector('.prompt-box');
+      navigator.clipboard.writeText(box.innerText).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
