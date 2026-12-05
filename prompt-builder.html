@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Prompt Builder | AI Time Hacks</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      line-height: 1.55;
+    }
+    .container { max-width: 620px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 27px; font-weight: 800; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14.5px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 14px 0 6px;
+    }
+    label:first-child { margin-top: 0; }
+    select, textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .output-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      min-height: 120px;
+      margin-bottom: 12px;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary.copied { background: #22c55e; }
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(250, 204, 21, 0.14));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+    .cta-box p { font-size: 13.5px; color: #e2e8f0; margin-bottom: 14px; }
+    .btn-gold {
+      display: inline-block;
+      width: 100%;
+      background: var(--gold);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    footer { text-align: center; margin-top: 24px; font-size: 12.5px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Free Tool · AI Time Hacks</div>
+      <h1>10-Second AI Prompt Builder</h1>
+      <p class="sub">Stop getting generic AI replies. Pick your goal and copy a pro-level prompt instantly.</p>
+    </header>
+
+    <div class="panel">
+      <label for="goalSelect">1. What do you want AI to do?</label>
+      <select id="goalSelect">
+        <option value="email">Reply to or write an email</option>
+        <option value="study">Summarize &amp; learn a complex topic / PDF</option>
+        <option value="meeting">Turn messy notes into an action plan</option>
+        <option value="decision">Compare options &amp; make a fast decision</option>
+        <option value="plan">Organize my daily tasks into a schedule</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="toneSelect">2. Tone / Style</label>
+          <select id="toneSelect">
+            <option value="clear, warm, and professional">Warm &amp; Professional</option>
+            <option value="concise and direct with zero fluff">Direct (Zero Fluff)</option>
+            <option value="simple enough for a 12-year-old to understand">Ultra Simple (12-yr-old)</option>
+            <option value="confident and persuasive">Confident &amp; Persuasive</option>
+          </select>
+        </div>
+        <div>
+          <label for="formatSelect">3. Output Format</label>
+          <select id="formatSelect">
+            <option value="a clean bulleted checklist">Bulleted Checklist</option>
+            <option value="a side-by-side comparison table">Comparison Table</option>
+            <option value="3 short options under 3 lines each">3 Short Options</option>
+            <option value="a step-by-step action plan with time estimates">Step-by-Step Plan</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="contextInput">4. Your Context / Notes (Optional)</label>
+      <textarea id="contextInput" placeholder="Example: Politely decline a Friday meeting and suggest Tuesday afternoon..."></textarea>
+
+      <label class="check-row">
+        <input type="checkbox" id="askFirstCheck" checked />
+        Add the Pro Trick ("Ask me 3 clarifying questions before answering")
+      </label>
+    </div>
+
+    <div class="panel">
+      <label>Your Pro Prompt (Ready to Copy)</label>
+      <div class="output-box" id="outputBox"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copyBtn">Copy Prompt</button>
+        <a class="btn btn-secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Want 55+ Tested Prompts Offline?</h2>
+      <p>Grab our complete PDF Playbook covering Email, Study, Daily Routine, Research &amp; Career.</p>
+      <a class="btn-gold" href="https://ripple072.gumroad.com/l/ai-prompt-pack" target="_blank" rel="noopener">Get the 55+ Prompt Pack ($4.99)</a>
+    </div>
+
+    <footer>
+      <a href="./index.html">All Free Prompts</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="./privacy.html">Privacy</a>
+    </footer>
+  </div>
+
+  <script>
+    const goalSelect = document.getElementById('goalSelect');
+    const toneSelect = document.getElementById('toneSelect');
+    const formatSelect = document.getElementById('formatSelect');
+    const contextInput = document.getElementById('contextInput');
+    const askFirstCheck = document.getElementById('askFirstCheck');
+    const outputBox = document.getElementById('outputBox');
+    const copyBtn = document.getElementById('copyBtn');
+
+    const roles = {
+      email: 'Act as an executive communication specialist. Help me write a high-impact email.',
+      study: 'Act as an expert tutor using the 80/20 rule. Break down this material so I learn it 5x faster.',
+      meeting: 'Act as a sharp project manager. Extract key decisions, owners, and deadlines from my notes.',
+      decision: 'Act as a neutral strategic advisor. Help me compare my options objectively and spot hidden downsides.',
+      plan: 'Act as a productivity coach. Prioritize my tasks, pick my top 3 must-dos, and build a realistic time-blocked schedule.'
+    };
+
+    function buildPrompt() {
+      const role = roles[goalSelect.value];
+      const tone = toneSelect.value;
+      const fmt = formatSelect.value;
+      const ctx = contextInput.value.trim() || '[Paste your text, email, or details here]';
+      const askFirst = askFirstCheck.checked
+        ? '\n\nBefore giving your final answer, ask me 3 short clarifying questions so you can tailor the result.'
+        : '';
+
+      outputBox.textContent =
+        `${role}\n\n` +
+        `Style: Keep the tone ${tone}.\n` +
+        `Format: Present the answer as ${fmt}.\n\n` +
+        `Context:\n${ctx}${askFirst}`;
+    }
+
+    [goalSelect, toneSelect, formatSelect, contextInput, askFirstCheck].forEach(el => {
+      el.addEventListener('input', buildPrompt);
+      el.addEventListener('change', buildPrompt);
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(outputBox.textContent).then(() => {
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy Prompt';
+          copyBtn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+
+    buildPrompt();
+  </script>
+</body>
+</html>
