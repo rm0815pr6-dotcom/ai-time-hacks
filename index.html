@@ -222,7 +222,7 @@ Group them by priority, pick my top 3 must-dos for today, and fit them into a re
         <h3>Daily Productivity Gear</h3>
         <p>Phone stand, MagSafe charger &amp; desk essentials we recommend.</p>
       </div>
-      <a class="tool-link" href="https://www.amazon.co.jp/s?k=MagSafe+desk+gadgets&amp;tag=aitimehacks-22" target="_blank" rel="noopener">View Gear</a>
+      <a id="amazonGearLink" class="tool-link" href="https://www.amazon.com/s?k=MagSafe+desk+gadgets&amp;tag=aitimehacks-20" target="_blank" rel="noopener">View Gear</a>
     </div>
 
     <footer>
@@ -248,6 +248,21 @@ Group them by priority, pick my top 3 must-dos for today, and fit them into a re
         }, 1800);
       });
     }
+
+    (function routeAmazonLink() {
+      const gearLink = document.getElementById('amazonGearLink');
+      if (!gearLink) return;
+      const lang = (navigator.language || '').toLowerCase();
+      let tz = '';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      } catch (e) {}
+      if (lang.startsWith('ja') || tz === 'Asia/Tokyo') {
+        gearLink.href = 'https://www.amazon.co.jp/s?k=MagSafe+desk+gadgets&tag=aitimehacks-22';
+      } else {
+        gearLink.href = 'https://www.amazon.com/s?k=MagSafe+desk+gadgets&tag=aitimehacks-20';
+      }
+    })();
   </script>
 </body>
 </html>
