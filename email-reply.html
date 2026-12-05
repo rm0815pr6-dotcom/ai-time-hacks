@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Second Email Reply Generator | AI Time Hacks</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      line-height: 1.55;
+    }
+    .container { max-width: 640px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14.5px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 14px 0 6px;
+    }
+    label:first-child { margin-top: 0; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .output-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary.copied { background: #22c55e; }
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(250, 204, 21, 0.14));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+    .cta-box p { font-size: 13.5px; color: #e2e8f0; margin-bottom: 14px; }
+    .btn-gold {
+      display: inline-block;
+      width: 100%;
+      background: var(--gold);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    footer { text-align: center; margin-top: 24px; font-size: 12.5px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Free Tool · AI Time Hacks</div>
+      <h1>10-Second Email Reply Generator</h1>
+      <p class="sub">Pick your reply intent to get a ready-to-send email draft AND a pro Gemini prompt.</p>
+    </header>
+
+    <div class="panel">
+      <label>1. Choose Reply Intent</label>
+      <div class="pill-group" id="intentGroup">
+        <button class="pill active" data-intent="accept">Polite Accept</button>
+        <button class="pill" data-intent="decline">Polite Decline</button>
+        <button class="pill" data-intent="followup">Gentle Follow-Up</button>
+        <button class="pill" data-intent="deadline">Move Deadline</button>
+        <button class="pill" data-intent="calm">Calm De-Escalate</button>
+      </div>
+
+      <label for="nameInput">2. Recipient Name (Optional)</label>
+      <input type="text" id="nameInput" placeholder="e.g. Alex" />
+
+      <label for="emailInput">3. Received Email or Key Detail (Optional)</label>
+      <textarea id="emailInput" placeholder="Paste the email you received or a 1-line note..."></textarea>
+    </div>
+
+    <div class="panel">
+      <label>Ready-to-Send Quick Draft</label>
+      <div class="output-box" id="draftBox"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copyDraftBtn">Copy Draft</button>
+      </div>
+
+      <label style="margin-top: 18px;">Or Customize With Gemini (Pro Prompt)</label>
+      <div class="output-box" id="promptBox"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copyPromptBtn">Copy AI Prompt</button>
+        <a class="btn btn-secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Get All 55+ Copy-Paste AI Prompts</h2>
+      <p>Master Email, Study, Daily Planning, Research &amp; Career in one clean PDF playbook.</p>
+      <a class="btn-gold" href="https://ripple072.gumroad.com/l/ai-prompt-pack" target="_blank" rel="noopener">Download the 55+ Pack ($4.99)</a>
+    </div>
+
+    <footer>
+      <a href="./index.html">Home</a> ·
+      <a href="./prompt-builder.html">Prompt Builder</a> ·
+      <a href="./terms.html">Terms</a> ·
+      <a href="./privacy.html">Privacy</a>
+    </footer>
+  </div>
+
+  <script>
+    const intentGroup = document.getElementById('intentGroup');
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const draftBox = document.getElementById('draftBox');
+    const promptBox = document.getElementById('promptBox');
+    const copyDraftBtn = document.getElementById('copyDraftBtn');
+    const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+    let currentIntent = 'accept';
+
+    const templates = {
+      accept: {
+        draft: (n) => `Hi ${n},\n\nThanks for reaching out! That sounds great—I am happy to move forward with this.\n\nLet me know if you need anything else from my side.\n\nBest regards,`,
+        instruction: 'Write a warm, concise email acceptance in under 3 lines confirming next steps.'
+      },
+      decline: {
+        draft: (n) => `Hi ${n},\n\nThank you for the invitation! Unfortunately, my schedule is fully booked this week so I won't be able to make it.\n\nCould we look at Tuesday or Thursday afternoon next week, or handle the key points over email instead?\n\nBest regards,`,
+        instruction: 'Politely decline this request/meeting because my schedule is full, and offer 2 alternative slots next week or an async email option.'
+      },
+      followup: {
+        draft: (n) => `Hi ${n},\n\nJust floating this to the top of your inbox in case it got buried! Whenever you have a quick moment, let me know your thoughts—a simple yes or no works great.\n\nThanks so much,`,
+        instruction: 'Write a friendly, low-pressure follow-up email under 55 words making it effortless for them to reply.'
+      },
+      deadline: {
+        draft: (n) => `Hi ${n},\n\nQuick update on the project—I have completed the main draft, and to make sure the final quality is rock solid, could we move the final delivery by 48 hours?\n\nAppreciate your flexibility!\n\nBest regards,`,
+        instruction: 'Professionally ask to move the deadline by 2 days while highlighting progress already made and emphasizing quality.'
+      },
+      calm: {
+        draft: (n) => `Hi ${n},\n\nThank you for flagging this—I completely understand the frustration and appreciate your patience.\n\nHere is what I am doing right now to resolve it, and I will update you by end of day with the next step.\n\nBest regards,`,
+        instruction: 'Draft a calm, empathetic, solution-focused response to a tense email without being defensive, proposing 2 clear next steps.'
+      }
+    };
+
+    function render() {
+      const name = nameInput.value.trim() || 'there';
+      const raw = emailInput.value.trim() || '[Paste received email or details here]';
+      const t = templates[currentIntent];
+
+      draftBox.textContent = t.draft(name);
+      promptBox.textContent =
+        `Act as an executive communication coach.\n` +
+        `Goal: ${t.instruction}\n` +
+        `Recipient: ${name}\n\n` +
+        `Context / Received Email:\n${raw}`;
+    }
+
+    intentGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      intentGroup.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      currentIntent = btn.dataset.intent;
+      render();
+    });
+
+    nameInput.addEventListener('input', render);
+    emailInput.addEventListener('input', render);
+
+    function wireCopy(btn, box, defaultLabel) {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(box.textContent).then(() => {
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    }
+
+    wireCopy(copyDraftBtn, draftBox, 'Copy Draft');
+    wireCopy(copyPromptBtn, promptBox, 'Copy AI Prompt');
+    render();
+  </script>
+</body>
+</html>
