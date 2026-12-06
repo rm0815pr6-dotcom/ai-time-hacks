@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview &amp; Resume Prep Tool | AI Time Hacks</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --border: rgba(56, 189, 248, 0.25);
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 580px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    select, input, textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .output-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+    .copy-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: #22c55e; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(250, 204, 21, 0.12));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+    .cta-box h3 { color: var(--gold); font-size: 17px; margin-bottom: 6px; }
+    .cta-box p { font-size: 13px; color: var(--text); margin-bottom: 12px; }
+    .cta-link {
+      display: inline-block;
+      width: 100%;
+      background: var(--gold);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="./index.html">← Back to All Free AI Tools</a>
+    <header>
+      <div class="badge">🎯 Free Web App #3 · AI Time Hacks</div>
+      <h1>AI Interview &amp; Resume Coach</h1>
+      <p class="subtitle">Generate a pro mock-interview or resume upgrade prompt in 10 seconds.</p>
+    </header>
+
+    <div class="card">
+      <label for="goal">1. What do you want to prepare?</label>
+      <select id="goal">
+        <option value="mock">Mock Interview (5 Hardest Questions + Grading)</option>
+        <option value="resume">Tailor Resume Bullets to Job Description</option>
+        <option value="star">Rewrite My Story Using the STAR Method</option>
+        <option value="salary">Salary &amp; Offer Negotiation Script</option>
+      </select>
+
+      <label for="role">2. Target Job Title (Optional)</label>
+      <input id="role" type="text" placeholder="e.g., Product Manager, Software Engineer, Marketing Lead" />
+
+      <label for="context">3. Paste Job Description or Draft Answer (Optional)</label>
+      <textarea id="context" placeholder="Paste the job posting, your resume bullets, or your draft interview answer here..."></textarea>
+
+      <button class="btn" onclick="buildPrompt()">Generate Career Prompt ⚡</button>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+      <label>Your Ready-to-Use AI Prompt (Paste into Gemini / ChatGPT)</label>
+      <div class="output-box" id="outputText"></div>
+      <button class="copy-btn" id="copyBtn" onclick="copyOutput()">Copy Prompt</button>
+    </div>
+
+    <div class="cta-box">
+      <h3>🔥 Want All 55+ Career, Email &amp; Study Prompts?</h3>
+      <p>Get our complete copy-paste PDF playbook including Resume, Interview, Email, and Deep-Work prompts.</p>
+      <a class="cta-link" href="https://ripple072.gumroad.com/l/ai-prompt-pack" target="_blank" rel="noopener">Get the Full 55+ Prompt Pack ($4.99) ⚡</a>
+    </div>
+  </div>
+
+  <script>
+    function buildPrompt() {
+      const goal = document.getElementById('goal').value;
+      const role = document.getElementById('role').value.trim() || '[Target Job Title]';
+      const context = document.getElementById('context').value.trim() || '[Paste job description / resume / draft answer here]';
+
+      let prompt = '';
+      if (goal === 'mock') {
+        prompt = `Act as a strict hiring manager interviewing a candidate for a ${role} position.\n1) Based on the info below, ask me the 5 hardest interview questions one at a time.\n2) Wait for my answer after each question.\n3) Grade each answer from 1 to 10, point out weak spots, and rewrite a stronger version.\n\nContext:\n${context}`;
+      } else if (goal === 'resume') {
+        prompt = `Act as an executive tech recruiter for a ${role} role.\nCompare my resume bullets against the job description below:\n1) List the top 5 missing keywords or skills.\n2) Rewrite my top 4 bullet points using measurable impact metrics.\n3) Keep every bullet under 2 lines with zero fluff.\n\nContext:\n${context}`;
+      } else if (goal === 'star') {
+        prompt = `Act as an interview coach for a ${role} candidate.\nRewrite my rough story below into a crisp 60-second STAR answer (Situation, Task, Action, Result) that highlights leadership and measurable outcomes.\n\nMy rough notes:\n${context}`;
+      } else {
+        prompt = `Act as a compensation negotiation coach.\nWrite 2 polite, confident email scripts to negotiate a higher base salary or sign-on bonus for a ${role} offer, without sounding pushy.\n\nOffer details:\n${context}`;
+      }
+
+      document.getElementById('outputText').textContent = prompt;
+      document.getElementById('resultCard').style.display = 'block';
+      const copyBtn = document.getElementById('copyBtn');
+      copyBtn.textContent = 'Copy Prompt';
+      copyBtn.classList.remove('copied');
+    }
+
+    function copyOutput() {
+      const text = document.getElementById('outputText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied! Paste into Gemini ⚡';
+        btn.classList.add('copied');
+      });
+    }
+  </script>
+</body>
+</html>
